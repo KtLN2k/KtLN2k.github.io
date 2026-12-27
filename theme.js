@@ -61,7 +61,7 @@
   .theme-bubble-fallback{position:fixed;z-index:9999;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .75s cubic-bezier(.6,.05,.25,1),opacity .3s ease}
   @media (max-width:640px){.theme-toggle{width:54px;height:32px;margin-left:8px}.theme-knob{width:24px;height:24px}html[data-theme="light"] .theme-knob{transform:translateX(22px)}}
   @media (prefers-reduced-motion:reduce){.theme-toggle,.theme-knob,.theme-knob svg{transition:none}.theme-pop{animation:none}::view-transition-new(root){animation:none}}
-html[data-theme="light"] .hero-char img{mix-blend-mode:normal;filter:drop-shadow(0 26px 30px rgba(180,110,0,.30))}
+html[data-theme="light"] .hero-char img{mix-blend-mode:normal!important;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 26px 30px rgba(180,110,0,.30))}
 html[data-theme="light"] .roles{color:var(--ink)}  `;
   var style = document.createElement('style');
   style.id = 'theme-style';
@@ -77,10 +77,10 @@ html[data-theme="light"] .roles{color:var(--ink)}  `;
     if (!hero || lightSrc || processing || !hero.naturalWidth) return;
     processing = true;
     try {
-      var w = hero.naturalWidth, h = hero.naturalHeight;
+      var scale = Math.min(1, 880 / hero.naturalWidth); var w = Math.round(hero.naturalWidth * scale), h = Math.round(hero.naturalHeight * scale);
       var canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
       var ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(hero, 0, 0);
+      ctx.drawImage(hero, 0, 0, w, h);
       var img = ctx.getImageData(0, 0, w, h), d = img.data, n = w * h;
       var isBgTone = function (i) {
         var r = d[i], g = d[i + 1], b = d[i + 2];
@@ -121,8 +121,8 @@ html[data-theme="light"] .roles{color:var(--ink)}  `;
         }
       }
       ctx.putImageData(img, 0, 0);
-      lightSrc = canvas.toDataURL('image/webp', .94);
-      if (lightSrc.indexOf('data:image/webp') !== 0) lightSrc = canvas.toDataURL('image/png');
+      if (canvas.toBlob) { canvas.toBlob(function (blob) { if (blob) { lightSrc = URL.createObjectURL(blob); if (root.dataset.theme === 'light') applyHero(true); } else { lightSrc = canvas.toDataURL('image/png'); if (root.dataset.theme === 'light') applyHero(true); } }, 'image/png'); } else { lightSrc = canvas.toDataURL('image/png'); }
+      /* object URL avoids huge data URLs that iOS Safari may fail to decode */
     } catch (e) { lightSrc = null; }
     processing = false;
     if (root.dataset.theme === 'light') applyHero(true);
@@ -189,7 +189,7 @@ html[data-theme="light"] .roles{color:var(--ink)}  `;
   function init() {
     hero = document.querySelector('img.hero-img') || document.querySelector('img[alt*="purple hoodie" i]');
     if (hero) {
-      originalSrc = hero.src; originalAlt = hero.alt;
+      originalSrc = hero.src; originalAlt = hero.alt; hero.addEventListener('error', function () { if (root.dataset.theme === 'light' && hero.src !== originalSrc) { lightSrc = null; hero.src = originalSrc; hero.alt = originalAlt; } });
       if (hero.complete && hero.naturalWidth) processHero();
       else hero.addEventListener('load', processHero, { once: true });
     }
