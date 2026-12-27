@@ -55,7 +55,7 @@ jobs:
                   mx = max(r,g,b)
                   if not in_head and near and mx < 70 and abs(r-g) <= 14 and (b-r) <= 30:
                       a = round(a * max(0, min(1, (mx-30)/40)))
-                  if b > 48 and b > r+14 and r > g+8:
+                  if False:  # keep original purple hoodie
                       t = min(1, (b-r)/65)
                       lum = .34*r + .20*g + .46*b
                       ar = min(255, lum*1.58+42); ag = min(255, lum*.98+12); ab = lum*.16
@@ -65,7 +65,7 @@ jobs:
           im.save('ben-light.png')
           print('saved', im.size)
           PY
-          sed -i 's/theme\.js?v=[0-9]*/theme.js?v=45/' index.html
+          sed -i 's/theme\.js?v=[0-9]*/theme.js?v=46/' index.html
       - name: Commit rendered image
         run: |
           git config user.name 'github-actions[bot]'
