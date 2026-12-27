@@ -25,6 +25,7 @@
   html[data-theme="light"] .nav a.active{color:#b45309}
   html[data-theme="light"] h1{text-shadow:5px 5px 0 rgba(245,158,11,.35)}
   html[data-theme="light"] .hero-img{filter:drop-shadow(0 26px 34px rgba(180,110,0,.28))}
+  
   html[data-theme="light"] .ticker{background:linear-gradient(90deg,#fbbf24,#f59e0b,#fbbf24);box-shadow:0 14px 34px rgba(217,119,6,.28)}
   html[data-theme="light"] .ticker span{color:#3a2403}
   html[data-theme="light"] .ticker b{color:#fff7e0}
@@ -60,7 +61,8 @@
   .theme-bubble-fallback{position:fixed;z-index:9999;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .75s cubic-bezier(.6,.05,.25,1),opacity .3s ease}
   @media (max-width:640px){.theme-toggle{width:54px;height:32px;margin-left:8px}.theme-knob{width:24px;height:24px}html[data-theme="light"] .theme-knob{transform:translateX(22px)}}
   @media (prefers-reduced-motion:reduce){.theme-toggle,.theme-knob,.theme-knob svg{transition:none}.theme-pop{animation:none}::view-transition-new(root){animation:none}}
-  `;
+html[data-theme="light"] .hero-char img{mix-blend-mode:normal;filter:drop-shadow(0 26px 30px rgba(180,110,0,.30))}
+html[data-theme="light"] .roles{color:var(--ink)}  `;
   var style = document.createElement('style');
   style.id = 'theme-style';
   style.textContent = css;
@@ -191,7 +193,7 @@
       if (hero.complete && hero.naturalWidth) processHero();
       else hero.addEventListener('load', processHero, { once: true });
     }
-    var navInner = document.querySelector('.nav-inner') || document.querySelector('.nav');
+    var navInner = document.querySelector('.nav nav') || document.querySelector('.nav');
     if (navInner && !document.querySelector('.theme-toggle')) {
       var btn = document.createElement('button');
       btn.type = 'button';
