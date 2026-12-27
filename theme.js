@@ -101,12 +101,12 @@ html[data-theme="light"] .roles{color:var(--ink)}.hero-char,.hero-char::before,.
       }
       for (var q = 0; q < n; q++) {
         var i = q * 4;
-        if (bg[q]) { d[i + 3] = 0; continue; }
+        var hx = (q % w) / w, hy = ((q / w) | 0) / h; var inHead = Math.pow((hx - .68) / .17, 2) + Math.pow((hy - .23) / .18, 2) < 1; if (bg[q] && !(inHead && Math.max(d[i], d[i + 1], d[i + 2]) > 30)) { d[i + 3] = 0; continue; }
         var r = d[i], g = d[i + 1], b = d[i + 2];
         /* Feather the cut-out edge to remove the dark fringe. */
         var qx = q % w, qy = (q / w) | 0, nearBg = (qx > 0 && bg[q - 1]) || (qx < w - 1 && bg[q + 1]) || (qy > 0 && bg[q - w]) || (qy < h - 1 && bg[q + w]);
         var mx = Math.max(r, g, b);
-        if (nearBg && mx < 96 && Math.abs(r - g) <= 14 && (b - r) <= 30) d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, (mx - 30) / 66)));
+        if (!inHead && nearBg && mx < 96 && Math.abs(r - g) <= 14 && (b - r) <= 30) d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, (mx - 30) / 66)));
         /* Mask: purple hoodie pixels only (blue-dominant, red above green).
            Skin, the navy laptop and the blue speech bubble never match. */
         if (b > 48 && b > r + 14 && r > g + 8) {
