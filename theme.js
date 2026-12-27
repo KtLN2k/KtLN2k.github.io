@@ -16,8 +16,8 @@
   root.style.colorScheme = initial;
 
   var css = `
-  :root{--bubble-x:92vw;--bubble-y:34px}
-  html[data-theme="light"]{color-scheme:light;--bg:#fff8ea;--card:#fffdf7;--card2:#fff3d8;--ink:#2a1c0e;--muted:#6f5c48;--purple:#f59e0b;--lime:#65a30d;--cyan:#0284c7;--pink:#db2777;--orange:#ea580c}
+  :root{--cyan:#38bdf8;--bubble-x:92vw;--bubble-y:34px}
+  html[data-theme="light"]{color-scheme:light;--bg:#fff8ea;--card:#fffdf7;--card2:#fff3d8;--ink:#2a1c0e;--muted:#6f5c48;--purple:#f59e0b;--lime:#65a30d;--blue:#0284c7;--purple2:#d97706;--cyan:#0284c7;--pink:#db2777;--orange:#ea580c}
   html[data-theme="light"] body{background:radial-gradient(900px 520px at 85% -10%,rgba(245,158,11,.28),transparent 60%),radial-gradient(800px 500px at -10% 22%,rgba(251,191,36,.20),transparent 60%),radial-gradient(700px 600px at 110% 78%,rgba(56,189,248,.14),transparent 60%),linear-gradient(180deg,#fffaf0,#fff6e3 55%,#fffaf0);color:var(--ink)}
   html[data-theme="light"] .nav{background:rgba(255,250,238,.82);border-bottom:1px solid rgba(146,90,0,.14);box-shadow:0 10px 34px rgba(180,110,0,.08)}
   html[data-theme="light"] .nav a{color:#7a6650}
