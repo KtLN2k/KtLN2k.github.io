@@ -71,7 +71,7 @@ html[data-theme="light"] .roles{color:var(--ink)}.hero-char,.hero-char::before,.
   var SUN = '<svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="#fde68a" stroke="none"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
   var MOON = '<svg class="theme-icon-moon" viewBox="0 0 24 24" fill="#e9e4ff" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8Z"/></svg>';
 
-  var hero = null, originalSrc = null, originalAlt = null, lightSrc = 'ben-light.png?v=1', processing = false;
+  var hero = null, originalSrc = null, originalAlt = null, lightSrc = 'ben-light.png?v=2', processing = false;
 
   function processHero() {
     if (!hero || lightSrc || processing || !hero.naturalWidth) return;
@@ -133,7 +133,7 @@ html[data-theme="light"] .roles{color:var(--ink)}.hero-char,.hero-char::before,.
     var light = root.dataset.theme === 'light';
     if (light && lightSrc && hero.src !== lightSrc) {
       hero.src = lightSrc;
-      hero.alt = originalAlt.replace(/purple hoodie/i, 'sunny yellow hoodie');
+      hero.alt = originalAlt;
     } else if (!light && originalSrc && hero.src !== originalSrc) {
       hero.src = originalSrc;
       hero.alt = originalAlt;
