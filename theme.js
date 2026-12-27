@@ -24,7 +24,7 @@
   html[data-theme="light"] .nav a:hover,html[data-theme="light"] .nav .logo{color:var(--ink)}
   html[data-theme="light"] .nav a.active{color:#b45309}
   html[data-theme="light"] h1{text-shadow:5px 5px 0 rgba(245,158,11,.35)}
-  html[data-theme="light"] .hero-img{filter:drop-shadow(0 26px 34px rgba(180,110,0,.28))}
+  html[data-theme="light"] .hero-img{filter:none!important}
   
   html[data-theme="light"] .ticker{background:linear-gradient(90deg,#fbbf24,#f59e0b,#fbbf24);box-shadow:0 14px 34px rgba(217,119,6,.28)}
   html[data-theme="light"] .ticker span{color:#3a2403}
@@ -61,8 +61,8 @@
   .theme-bubble-fallback{position:fixed;z-index:9999;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform .75s cubic-bezier(.6,.05,.25,1),opacity .3s ease}
   @media (max-width:640px){.theme-toggle{width:54px;height:32px;margin-left:8px}.theme-knob{width:24px;height:24px}html[data-theme="light"] .theme-knob{transform:translateX(22px)}}
   @media (prefers-reduced-motion:reduce){.theme-toggle,.theme-knob,.theme-knob svg{transition:none}.theme-pop{animation:none}::view-transition-new(root){animation:none}}
-html[data-theme="light"] .hero-char img{mix-blend-mode:normal!important;opacity:1!important;visibility:visible!important;filter:drop-shadow(0 26px 30px rgba(180,110,0,.30))}
-html[data-theme="light"] .roles{color:var(--ink)}  `;
+html[data-theme="light"] .hero-char img{mix-blend-mode:normal!important;opacity:1!important;visibility:visible!important;filter:none!important;box-shadow:none!important;border:0!important;outline:0!important;background:transparent!important}
+html[data-theme="light"] .roles{color:var(--ink)}.hero-char,.hero-char::before,.hero-char::after,.doodle{box-shadow:none!important;border:0!important;outline:0!important}.doodle{filter:none!important;background:transparent!important}  `;
   var style = document.createElement('style');
   style.id = 'theme-style';
   style.textContent = css;
@@ -84,7 +84,7 @@ html[data-theme="light"] .roles{color:var(--ink)}  `;
       var img = ctx.getImageData(0, 0, w, h), d = img.data, n = w * h;
       var isBgTone = function (i) {
         var r = d[i], g = d[i + 1], b = d[i + 2];
-        return Math.max(r, g, b) <= 18 && (b - r) <= 20 && (r - g) <= 18;
+        return Math.max(r, g, b) <= 72 && Math.abs(r - g) <= 10 && (b - r) <= 26 && (b - g) <= 32;
       };
       /* Flood-fill only the black background connected to the image edges,
          so dark hair / laptop pixels enclosed by the artwork are preserved. */
@@ -106,7 +106,7 @@ html[data-theme="light"] .roles{color:var(--ink)}  `;
         /* Feather the cut-out edge to remove the dark fringe. */
         var qx = q % w, qy = (q / w) | 0, nearBg = (qx > 0 && bg[q - 1]) || (qx < w - 1 && bg[q + 1]) || (qy > 0 && bg[q - w]) || (qy < h - 1 && bg[q + w]);
         var mx = Math.max(r, g, b);
-        if (nearBg && mx < 40) d[i + 3] = Math.round(d[i + 3] * Math.max(.45, Math.min(1, (mx - 18) / 46)));
+        if (nearBg && mx < 96 && Math.abs(r - g) <= 14 && (b - r) <= 30) d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, (mx - 30) / 66)));
         /* Mask: purple hoodie pixels only (blue-dominant, red above green).
            Skin, the navy laptop and the blue speech bubble never match. */
         if (b > 48 && b > r + 14 && r > g + 8) {
