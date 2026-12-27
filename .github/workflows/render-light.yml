@@ -1,0 +1,75 @@
+name: Render light character
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render ben-light.webp from original character
+        run: |
+          pip install --quiet Pillow
+          python3 - <<'PY'
+          import re, base64, io
+          from collections import deque
+          from PIL import Image
+          html = open('index.html', encoding='utf-8').read()
+          m = re.search(r'purple hoodie', html)
+          assert m, 'hero alt not found'
+          window = html[max(0, m.start()-3000000):m.start()+2000]
+          imgs = re.findall(r'data:image/[^;]+;base64,([A-Za-z0-9+/=]+)', window)
+          assert imgs, 'hero data image not found'
+          raw = base64.b64decode(max(imgs, key=len))
+          im = Image.open(io.BytesIO(raw)).convert('RGBA')
+          print('original', im.size)
+          if im.width > 880:
+              im = im.resize((880, round(im.height*880/im.width)), Image.LANCZOS)
+          w, h = im.size
+          px = im.load()
+          def bg_tone(r,g,b):
+              return max(r,g,b) <= 34 and abs(r-g) <= 10 and (b-r) <= 26 and (b-g) <= 32
+          bg = bytearray(w*h)
+          dq = deque()
+          def seed(x,y):
+              i = y*w+x
+              if not bg[i] and bg_tone(*px[x,y][:3]):
+                  bg[i] = 1; dq.append((x,y))
+          for x in range(w): seed(x,0); seed(x,h-1)
+          for y in range(h): seed(0,y); seed(w-1,y)
+          while dq:
+              x,y = dq.popleft()
+              if x>0: seed(x-1,y)
+              if x<w-1: seed(x+1,y)
+              if y>0: seed(x,y-1)
+              if y<h-1: seed(x,y+1)
+          for y in range(h):
+              for x in range(w):
+                  r,g,b,a = px[x,y]
+                  hx, hy = x/w, y/h
+                  in_head = ((hx-.68)/.17)**2 + ((hy-.23)/.18)**2 < 1
+                  if bg[y*w+x] and not (in_head and max(r,g,b) > 30):
+                      px[x,y] = (r,g,b,0); continue
+                  near = any(0<=x+dx<w and 0<=y+dy<h and bg[(y+dy)*w+x+dx] for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)))
+                  mx = max(r,g,b)
+                  if not in_head and near and mx < 70 and abs(r-g) <= 14 and (b-r) <= 30:
+                      a = round(a * max(0, min(1, (mx-30)/40)))
+                  if b > 48 and b > r+14 and r > g+8:
+                      t = min(1, (b-r)/65)
+                      lum = .34*r + .20*g + .46*b
+                      ar = min(255, lum*1.58+42); ag = min(255, lum*.98+12); ab = lum*.16
+                      r = round(r+(ar-r)*t); g = round(g+(ag-g)*t); b = round(b+(ab-b)*t)
+                  px[x,y] = (r,g,b,a)
+          im.save('ben-light.webp', 'WEBP', quality=92, method=6)
+          im.save('ben-light.png')
+          print('saved', im.size)
+          PY
+          sed -i 's/theme\.js?v=[0-9]*/theme.js?v=45/' index.html
+      - name: Commit rendered image
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ben-light.webp ben-light.png index.html
+          git commit -m 'Pre-render light-mode character image' || echo 'nothing to commit'
+          git push
