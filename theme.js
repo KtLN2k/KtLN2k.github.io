@@ -84,7 +84,7 @@ html[data-theme="light"] .roles{color:var(--ink)}  `;
       var img = ctx.getImageData(0, 0, w, h), d = img.data, n = w * h;
       var isBgTone = function (i) {
         var r = d[i], g = d[i + 1], b = d[i + 2];
-        return Math.max(r, g, b) <= 26 && (b - r) <= 20 && (r - g) <= 18;
+        return Math.max(r, g, b) <= 18 && (b - r) <= 20 && (r - g) <= 18;
       };
       /* Flood-fill only the black background connected to the image edges,
          so dark hair / laptop pixels enclosed by the artwork are preserved. */
@@ -106,7 +106,7 @@ html[data-theme="light"] .roles{color:var(--ink)}  `;
         /* Feather the cut-out edge to remove the dark fringe. */
         var qx = q % w, qy = (q / w) | 0, nearBg = (qx > 0 && bg[q - 1]) || (qx < w - 1 && bg[q + 1]) || (qy > 0 && bg[q - w]) || (qy < h - 1 && bg[q + w]);
         var mx = Math.max(r, g, b);
-        if (nearBg && mx < 64) d[i + 3] = Math.round(d[i + 3] * Math.max(.45, Math.min(1, (mx - 18) / 46)));
+        if (nearBg && mx < 40) d[i + 3] = Math.round(d[i + 3] * Math.max(.45, Math.min(1, (mx - 18) / 46)));
         /* Mask: purple hoodie pixels only (blue-dominant, red above green).
            Skin, the navy laptop and the blue speech bubble never match. */
         if (b > 48 && b > r + 14 && r > g + 8) {
