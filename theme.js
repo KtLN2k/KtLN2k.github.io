@@ -84,7 +84,7 @@ html[data-theme="light"] .roles{color:var(--ink)}.hero-char,.hero-char::before,.
       var img = ctx.getImageData(0, 0, w, h), d = img.data, n = w * h;
       var isBgTone = function (i) {
         var r = d[i], g = d[i + 1], b = d[i + 2];
-        return Math.max(r, g, b) <= 72 && Math.abs(r - g) <= 10 && (b - r) <= 26 && (b - g) <= 32;
+        return Math.max(r, g, b) <= 34 && Math.abs(r - g) <= 10 && (b - r) <= 26 && (b - g) <= 32;
       };
       /* Flood-fill only the black background connected to the image edges,
          so dark hair / laptop pixels enclosed by the artwork are preserved. */
@@ -106,7 +106,7 @@ html[data-theme="light"] .roles{color:var(--ink)}.hero-char,.hero-char::before,.
         /* Feather the cut-out edge to remove the dark fringe. */
         var qx = q % w, qy = (q / w) | 0, nearBg = (qx > 0 && bg[q - 1]) || (qx < w - 1 && bg[q + 1]) || (qy > 0 && bg[q - w]) || (qy < h - 1 && bg[q + w]);
         var mx = Math.max(r, g, b);
-        if (!inHead && nearBg && mx < 96 && Math.abs(r - g) <= 14 && (b - r) <= 30) d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, (mx - 30) / 66)));
+        if (!inHead && nearBg && mx < 70 && Math.abs(r - g) <= 14 && (b - r) <= 30) d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, (mx - 30) / 66)));
         /* Mask: purple hoodie pixels only (blue-dominant, red above green).
            Skin, the navy laptop and the blue speech bubble never match. */
         if (b > 48 && b > r + 14 && r > g + 8) {
